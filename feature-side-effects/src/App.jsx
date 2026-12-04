@@ -15,6 +15,19 @@ function App() {
       setUserData(data);
      }). catch(error => console.error("Error fetching user:", error));
     }, []);
+
+    useEffect(() => { 
+      const handleWindowClick = () => {
+        console.log("Window clicked!");
+      };
+      // Add event listener
+      window.addEventListener("click", handleWindowClick);
+      
+      // Cleanup function to remove event listener
+      return () => {
+        window.removeEventListener("click", handleWindowClick);
+      };
+    }, []);
   return (
     <div>
       <h1>Hello, {userNam}!</h1>
